@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>S.V.E.T.A — Hidden Universe</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#030712;
+color:white;
+overflow-x:hidden;
+}
+
+
+/* загрузка */
+
+#loader{
+position:fixed;
+inset:0;
+background:#020617;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:9999;
+transition:1s;
+}
+
+.loading{
+font-family:monospace;
+font-size:18px;
+color:#c4b5fd;
+}
+
+.line{
+margin-top:20px;
+height:3px;
+width:250px;
+background:#1e293b;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+width:0;
+background:white;
+}
+
+
+
+/* вселенная */
+
+.space{
+
+min-height:100vh;
+
+background:
+radial-gradient(circle at top,#4338ca55,transparent 35%),
+radial-gradient(circle at bottom,#ec489955,transparent 40%),
+linear-gradient(#020617,#111827);
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+
+
+
+.star{
+
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.6;
+
+animation:fly linear infinite;
+
+}
+
+
+@keyframes fly{
+
+from{
+transform:translateY(110vh);
+}
+
+to{
+transform:translateY(-10vh);
+}
+
+}
+
+
+
+
+/* свечение мыши */
+
+.glow{
+
+position:fixed;
+
+width:300px;
+height:300px;
+
+background:
+radial-gradient(circle,
+rgba(255,255,255,.18),
+transparent 70%);
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+}
+
+
+
+/* главный экран */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+perspective:1200px;
+
+padding:20px;
+
+}
+
+
+.card{
+
+width:min(900px,95%);
+
+padding:50px;
+
+background:
+rgba(255,255,255,.08);
+
+border:
+1px solid rgba(255,255,255,.18);
+
+border-radius:45px;
+
+backdrop-filter:blur(25px);
+
+text-align:center;
+
+box-shadow:
+0 40px 100px black;
+
+transition:.2s;
+
+}
+
+
+
+
+.photo{
+
+width:280px;
+height:280px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:8px solid white;
+
+box-shadow:
+0 0 80px #a78bfa;
+
+animation:pulse 4s infinite;
+
+}
+
+
+@keyframes pulse{
+
+50%{
+box-shadow:
+0 0 120px #f9a8d4;
+}
+
+}
+
+
+
+h1{
+
+font-size:70px;
+
+letter-spacing:10px;
+
+margin-top:35px;
+
+background:
+linear-gradient(90deg,#fff,#c4b5fd);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+
+.text{
+
+margin:25px auto;
+
+max-width:600px;
+
+font-size:20px;
+
+opacity:.75;
+
+line-height:1.7;
+
+}
+
+
+
+.button{
+
+display:inline-block;
+
+padding:18px 45px;
+
+border-radius:50px;
+
+background:white;
+
+color:#111827;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+
+.button:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+/* секции */
+
+
+.section{
+
+padding:100px 30px;
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+
+
+.title{
+
+text-align:center;
+
+font-size:45px;
+
+margin-bottom:50px;
+
+}
+
+
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(240px,1fr));
+
+gap:25px;
+
+}
+
+
+
+.box{
+
+padding:35px;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,.08);
+
+border:
+1px solid rgba(255,255,255,.15);
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+
+
+.box:hover{
+
+transform:translateY(-15px);
+
+background:
+rgba(255,255,255,.16);
+
+}
+
+
+
+.box h2{
+
+margin-bottom:15px;
+
+font-size:28px;
+
+}
+
+
+.box p{
+
+opacity:.7;
+
+line-height:1.6;
+
+}
+
+
+
+/* планеты */
+
+
+.planets{
+
+display:flex;
+
+justify-content:center;
+
+gap:40px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+.planet{
+
+width:160px;
+height:160px;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+background:
+radial-gradient(circle at 30% 30%,white,#818cf8,#312e81);
+
+box-shadow:
+0 0 60px #818cf8;
+
+cursor:pointer;
+
+transition:.5s;
+
+}
+
+
+.planet:hover{
+
+transform:scale(1.2) rotate(15deg);
+
+}
+
+
+
+/* секрет */
+
+.secret{
+
+margin:100px auto;
+
+max-width:700px;
+
+padding:40px;
+
+text-align:center;
+
+background:
+rgba(0,0,0,.3);
+
+border-radius:35px;
+
+cursor:pointer;
+
+}
+
+
+.hidden{
+
+display:none;
+
+margin-top:30px;
+
+font-size:22px;
+
+line-height:1.6;
+
+}
+
+
+
+footer{
+
+text-align:center;
+
+padding:50px;
+
+opacity:.5;
+
+}
+
+
+
+
+@media(max-width:600px){
+
+h1{
+
+font-size:42px;
+
+}
+
+.photo{
+
+width:210px;
+height:210px;
+
+}
+
+.card{
+
+padding:25px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div id="loader">
+
+<div class="loading">
+creating universe...
+</div>
+
+<div class="line">
+<div class="progress"></div>
+</div>
+
+</div>
+
+
+
+<div class="glow"></div>
+
+
+
+<div class="space" id="space">
+
+
+<div class="hero">
+
+
+<div class="card" id="card">
+
+
+<img src="sveta.png" class="photo">
+
+
+<h1>
+СВЕТА
+</h1>
+
+
+<div class="text">
+
+Маленькое цифровое пространство,
+созданное из деталей, атмосферы
+и хороших моментов.
+
+</div>
+
+
+<div class="button"
+onclick="document.querySelector('.section').scrollIntoView()">
+
+Открыть мир
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<section class="section">
+
+
+<h2 class="title">
+Digital Rooms
+</h2>
+
+
+<div class="grid">
+
+
+<div class="box">
+
+<h2>🌙 Атмосфера</h2>
+
+<p>
+Иногда человек запоминается не словами,
+а ощущением рядом с ним.
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>✨ Детали</h2>
+
+<p>
+Самые интересные вещи находятся
+в маленьких моментах.
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>🎧 Ритм</h2>
+
+<p>
+У каждого человека есть своя история
+и свой стиль.
+</p>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+<section class="section">
+
+
+<h2 class="title">
+Little Planets
+</h2>
+
+
+<div class="planets">
+
+
+<div class="planet"
+onclick="show('dream')">
+
+💫<br>Dream
+
+</div>
+
+
+<div class="planet"
+onclick="show('energy')">
+
+⚡<br>Energy
+
+</div>
+
+
+<div class="planet"
+onclick="show('story')">
+
+📖<br>Story
+
+</div>
+
+
+</div>
+
+
+<h2 class="title" id="answer"></h2>
+
+
+</section>
+
+
+
+
+<div class="secret"
+onclick="secret()">
+
+🔐 Найти скрытую деталь
+
+
+<div class="hidden" id="hidden">
+
+Ты нашла маленькую пасхалку.
+Внимание к деталям делает вещи особенными ✨
+
+</div>
+
+
+</div>
+
+
+
+<footer>
+created with attention ✦
+</footer>
+
+
+
+</div>
+
+
+
+<script>
+
+
+// загрузка
+
+let p=0;
+
+let timer=setInterval(()=>{
+
+p++;
+
+document.querySelector(".progress").style.width=p+"%";
+
+if(p>=100){
+
+clearInterval(timer);
+
+document.querySelector("#loader").style.opacity=0;
+
+setTimeout(()=>{
+
+document.querySelector("#loader").remove();
+
+},1000)
+
+}
+
+},25);
+
+
+
+// звезды
+
+for(let i=0;i<150;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.animationDuration=
+(5+Math.random()*15)+"s";
+
+s.style.animationDelay=
+Math.random()*10+"s";
+
+document.getElementById("space")
+.appendChild(s);
+
+}
+
+
+
+// курсор
+
+document.addEventListener("mousemove",e=>{
+
+let g=document.querySelector(".glow");
+
+g.style.left=e.clientX+"px";
+
+g.style.top=e.clientY+"px";
+
+
+let card=document.getElementById("card");
+
+let x=(innerWidth/2-e.clientX)/50;
+
+let y=(innerHeight/2-e.clientY)/50;
+
+card.style.transform=
+`rotateY(${x}deg) rotateX(${y}deg)`;
+
+});
+
+
+
+
+
+function secret(){
+
+let h=document.getElementById("hidden");
+
+h.style.display=
+h.style.display==="block"?
+"none":"block";
+
+}
+
+
+
+function show(x){
+
+let a=document.getElementById("answer");
+
+if(x==="dream")
+a.innerHTML="Место для мечтаний и идей 🌌";
+
+if(x==="energy")
+a.innerHTML="Энергия, которая делает дни ярче ⚡";
+
+if(x==="story")
+a.innerHTML="История, которая только начинается 📖";
+
+}
+
+
+</script>
+
+
+</body>
+</html>
